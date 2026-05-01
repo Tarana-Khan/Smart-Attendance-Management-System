@@ -88,7 +88,7 @@ public class FacultyDashboard extends JPanel {
         cardTitle.setFont(new Font("SansSerif", Font.BOLD, 18));
         cardTitle.setForeground(new Color(10, 60, 40));
 
-        JButton genBtn = createStyledButton("Generate Code");
+        JButton genBtn = createStyledButton("GENERATE CODE");
 
         codeDisplay = new JLabel(" ", JLabel.CENTER);
         codeDisplay.setFont(new Font("Monospaced", Font.BOLD, 28));
@@ -97,7 +97,7 @@ public class FacultyDashboard extends JPanel {
         codeDisplay.setBorder(BorderFactory.createLineBorder(new Color(220, 220, 220)));
         codeDisplay.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JButton viewBtn = createStyledButton("View Attendance");
+        JButton viewBtn = createStyledButton("VIEW ATTENDENCE");
         viewBtn.addActionListener(e -> showAttendanceRecords());
 
         
