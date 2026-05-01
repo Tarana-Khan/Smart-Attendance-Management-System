@@ -102,7 +102,7 @@ public class StudentDashboard extends JPanel {
         codeRow.add(codeField);
 
         JButton subAtt = createStyledButton("SUBMIT ATTENDANCE");
-        JButton viewAtt = createStyledButton("View My Attendance");
+        JButton viewAtt = createStyledButton("VIEW ATTENDENCE");
         JButton refreshBtn = createStyledButton("Refresh Code");
 
         subAtt.addActionListener(e -> {
