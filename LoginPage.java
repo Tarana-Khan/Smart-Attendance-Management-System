@@ -101,7 +101,7 @@ public class LoginPage extends JPanel {
         card.add(loginBtn, gbc);
 
         // BACK BUTTON
-        JButton backBtn = new JButton("Back to Home");
+        JButton backBtn = new JButton("BACK TO HOME");
         backBtn.setBackground(new Color(0, 51, 32));
         backBtn.setForeground(Color.WHITE);
         backBtn.setFont(new Font("SansSerif", Font.BOLD, 14));
