@@ -71,7 +71,7 @@ public class LandingPage extends JPanel {
         centerContent.add(logBtn, innerGbc);
 
         // --- Register Button ---
-        JButton regBtn = new JButton("New User? REGISTER Here");
+        JButton regBtn = new JButton("NEW USER? REGISTER HERE");
         styleBtn(regBtn);
         innerGbc.gridy = 2;
         centerContent.add(regBtn, innerGbc);
