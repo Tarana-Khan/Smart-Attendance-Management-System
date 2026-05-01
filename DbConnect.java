@@ -7,9 +7,7 @@ import java.util.List;
 import java.util.Random;
 
 public class DbConnect {
-
-    private static final String URL = "jdbc:sqlite:attendance_db.db";
-
+    private static final String URL = "jdbc:sqlite:D:\\project\\attendance_db.db";
     // CONNECT
     public static Connection connect() throws SQLException {
         Connection conn = DriverManager.getConnection(URL);
@@ -17,7 +15,6 @@ public class DbConnect {
         stmt.execute("PRAGMA busy_timeout = 3000");
         return conn;
     }
-
     // INIT DATABASE
     public static void initDB() {
         try (Connection conn = connect();
@@ -89,7 +86,6 @@ public class DbConnect {
                 ps.setString(5, course);
                 ps.setString(6, dept);
             }
-
             ps.executeUpdate();
             return true;
 
@@ -102,35 +98,26 @@ public class DbConnect {
             } else {
                 e.printStackTrace();
             }
-
             return false;
         }
     }
-
     // LOGIN
     public static boolean loginUser(String name, String pass, String role) {
-
         try (Connection conn = connect()) {
-
             PreparedStatement ps;
-
             if (role.equals("Faculty")) {
-
                 ps = conn.prepareStatement(
-                        "SELECT * FROM faculty WHERE full_name=? AND password=?");
+                       "SELECT * FROM faculty WHERE full_name=? AND password=?");
 
             } else {
 
                 ps = conn.prepareStatement(
                         "SELECT * FROM students WHERE full_name=? AND password=?");
             }
-
             ps.setString(1, name);
             ps.setString(2, pass);
-
             ResultSet rs = ps.executeQuery();
             return rs.next();
-
         } catch (Exception e) {
             e.printStackTrace();
             return false;
@@ -145,7 +132,6 @@ public class DbConnect {
         String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
         StringBuilder code = new StringBuilder();
         Random r = new Random();
-
         while (code.length() < 8)
             code.append(chars.charAt(r.nextInt(chars.length())));
 
@@ -302,7 +288,7 @@ public class DbConnect {
 
         return count;
     }
-    // 🔥 FILTER BY SUBJECT
+   
     public static List<String[]> getAttendanceBySubject(String subject) {
 
         List<String[]> list = new ArrayList<>();
@@ -315,7 +301,6 @@ public class DbConnect {
 
             while (rs.next()) {
 
-                // ✅ Compare manually (case insensitive)
                 if (rs.getString("subject").equalsIgnoreCase(subject)) {
 
                     String[] row = new String[3];
@@ -334,7 +319,7 @@ public class DbConnect {
         return list;
     }
 
-    // 🔥 FILTER BY COURSE
+ // FILTER BY COURSE
     public static List<String> getAttendanceByCourse(String course) {
 
         List<String> list = new ArrayList<>();
