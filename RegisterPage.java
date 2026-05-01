@@ -90,7 +90,7 @@ public class RegisterPage extends JPanel {
         gbc.gridy = 7; gbc.gridx = 0; gbc.gridwidth = 2; gbc.fill = GridBagConstraints.HORIZONTAL;
         centerPanel.add(regBtn, gbc);
        // BACK BUTTON
-        JButton backBtn = new JButton("Back to Home");
+        JButton backBtn = new JButton("BACK TO HOME");
         backBtn.setBackground(new Color(0, 51, 32));
         backBtn.setForeground(Color.WHITE);
         backBtn.setFont(new Font("SansSerif", Font.BOLD, 14));
